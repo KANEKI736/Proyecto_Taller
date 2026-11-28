@@ -1,0 +1,227 @@
+<div class="uno">
+
+  <div class="icono-configuracion">
+    <img
+      src="/pngtree-colorful-book-stack-logo-design-perfect-for-education-or-library-projects-vector-png-image_15444285.png"
+      alt="Configuración"
+    >
+  </div>
+
+  <div class="fecha">
+    <span id="fechaLiteral">{{ fechaLiteral }} </span>
+</div>
+
+  <div class="zona-derecha">
+    <select
+      class="roles"
+      [ngModel]="rolSeleccionado"
+      (ngModelChange)="cambiarRol($event)"
+    >
+      <option value="">Roles</option>
+      <option *ngFor="let r of roles" [value]="r">{{ r }}</option>
+    </select>
+
+    <div class="menu-usuario">
+
+      <button class="boton-usuario" (click)="mostrarMenu()">
+        <img src="/Integridad.svg" alt="Usuario">
+      </button>
+
+      <div class="dialogo-usuario" *ngIf="menuAbierto">
+
+        <div class="dialogo-cabecera">
+          <h3>Usuario</h3>
+          <button class="boton-cerrar" (click)="mostrarMenu()">×</button>
+        </div>
+
+        <div class="perfil-usuario">
+
+          <img
+            [src]="fotoUsuario"
+            (error)="fotoUsuario = fotoPorDefecto"
+            alt="Foto del usuario"
+            class="foto-usuario"
+          >
+
+          <div class="informacion-usuario">
+            <p class="nombre-usuario">{{ nombreUsuario }}</p>
+            <p class="estado-usuario">
+              {{ conectado ? 'Usuario conectado' : 'Usuario invitado' }}
+            </p>
+          </div>
+
+        </div>
+
+        <div class="seccion-foto">
+          <button class="boton-foto" (click)="modificarFoto()">
+            Modificar foto
+          </button>
+        </div>
+
+        <p class="aviso-usuario" *ngIf="mensajeUsuario">{{ mensajeUsuario }}</p>
+
+        <div class="seccion-conexion">
+          <button
+            class="boton-conexion"
+            (click)="conectado ? cambiarConexion() : abrirAutenticacion()"
+          >
+            {{ conectado ? 'Desconectar' : 'Conectarse' }}
+          </button>
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</div>
+
+<div class="fondo-autenticacion" *ngIf="mostrarAutenticacion">
+
+  <div class="ventana-autenticacion">
+
+    <div class="cabecera-autenticacion">
+      <h2>Conexión al sistema..</h2>
+    </div>
+
+    <div class="formulario-autenticacion">
+
+      <div class="campo-autenticacion">
+        <label for="usuarioLogin">Usuario:</label>
+        <input
+          id="usuarioLogin"
+          type="text"
+          [(ngModel)]="usuarioLogin"
+          autocomplete="username"
+        >
+      </div>
+
+      <div class="campo-autenticacion">
+        <label for="passwordLogin">Password:</label>
+        <input
+          id="passwordLogin"
+          type="password"
+          [(ngModel)]="passwordLogin"
+          autocomplete="current-password"
+          (keyup.enter)="aceptarAutenticacion()"
+        >
+      </div>
+
+      <p class="error-autenticacion" *ngIf="errorLogin">{{ errorLogin }}</p>
+
+      <div class="botones-autenticacion">
+        <button class="boton-aceptar" (click)="aceptarAutenticacion()">Aceptar</button>
+        <button class="boton-cancelar" (click)="cancelarAutenticacion()">Cancelar</button>
+      </div>
+
+    </div>
+
+  </div>
+
+</div>
+
+<div class="fondo-autenticacion" *ngIf="mostrarModificarFoto">
+
+  <div class="ventana-autenticacion">
+
+    <div class="cabecera-autenticacion">
+      <h2>Modificar Foto..</h2>
+    </div>
+
+    <div class="formulario-autenticacion">
+
+      <div class="campo-autenticacion campo-foto">
+        <label>Nueva Foto:</label>
+        <input type="text" [value]="nombreArchivo" readonly>
+        <button type="button" class="boton-browse" (click)="selectorFoto.click()">Browse</button>
+      </div>
+
+      <input
+        #selectorFoto
+        type="file"
+        accept="image/*"
+        hidden
+        (change)="elegirFoto($event)"
+      >
+
+      <p class="error-autenticacion" *ngIf="errorFoto">{{ errorFoto }}</p>
+
+      <div class="botones-autenticacion">
+        <button class="boton-aceptar" (click)="guardarFoto()">Modificar</button>
+        <button class="boton-cancelar" (click)="cancelarFoto()">Cancelar</button>
+      </div>
+
+    </div>
+
+  </div>
+
+</div>
+
+<div class="dos">
+
+  <div class="linea-menu">
+
+    <p class="menu-vacio" *ngIf="menus.length === 0">
+      {{ conectado ? 'Seleccione un rol' : 'Elija su rol y conéctese' }}
+    </p>
+
+    <div class="caja-menu" *ngFor="let m of menus">
+
+      <div class="caja-cabecera">
+        <span class="caja-logo">{{ m.nombre.charAt(0) }}</span>
+        <span class="caja-titulo">{{ m.nombre }}</span>
+      </div>
+
+      <ul class="caja-opciones">
+        <li *ngFor="let p of m.procesos">
+          <a href="#" (click)="abrirOpcion(p, $event)">{{ p.nombre }}</a>
+        </li>
+      </ul>
+
+    </div>
+
+  </div>
+
+  <div class="contenido-menu">
+
+    <app-personal *ngIf="opcionActual?.enlace === '/personal'"></app-personal>
+
+    <app-areas *ngIf="opcionActual?.enlace === '/areas'"></app-areas>
+
+    <app-editoriales *ngIf="opcionActual?.enlace === '/editoriales'"></app-editoriales>
+
+    <app-tipos *ngIf="opcionActual?.enlace === '/tipos'"></app-tipos>
+
+    <app-autores *ngIf="opcionActual?.enlace === '/autores'"></app-autores>
+
+    <app-textos *ngIf="opcionActual?.enlace === '/textos'"></app-textos>
+
+    <app-ejemplares *ngIf="opcionActual?.enlace === '/ejemplares'"></app-ejemplares>
+
+    <app-prestamos *ngIf="opcionActual?.enlace === '/prestamos'"></app-prestamos>
+
+    <app-devoluciones *ngIf="opcionActual?.enlace === '/devoluciones'"></app-devoluciones>
+
+    <app-anulacion-devoluciones *ngIf="opcionActual?.enlace === '/anulacion-devoluciones'"></app-anulacion-devoluciones>
+
+    <app-roles *ngIf="opcionActual?.enlace === '/roles'"></app-roles>
+
+    <app-menus *ngIf="opcionActual?.enlace === '/menus'"></app-menus>
+
+    <app-asignar-procesos *ngIf="opcionActual?.enlace === '/asignar-procesos'"></app-asignar-procesos>
+
+    <app-asignar-menus *ngIf="opcionActual?.enlace === '/asignar-menus'"></app-asignar-menus>
+
+    <app-asignar-roles *ngIf="opcionActual?.enlace === '/asignar-roles'"></app-asignar-roles>
+
+    <app-busqueda *ngIf="opcionActual?.enlace === '/busquedas'"></app-busqueda>
+
+    <ng-container *ngIf="sinPantalla(opcionActual)">
+      <h2>{{ opcionActual?.nombre }}</h2>
+      <p>Aquí se mostrará la página: {{ opcionActual?.enlace }}</p>
+    </ng-container>
+
+  </div>
+
+</div>

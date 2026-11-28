@@ -1,0 +1,142 @@
+
+<fieldset class="gestion">
+
+  <p class="aviso" *ngIf="aviso">{{ aviso }}</p>
+
+
+  <legend>Gestión Autores :</legend>
+
+  <div class="barra">
+
+    <div class="grupo">
+      <label>Filtro:</label>
+      <input
+        type="text"
+        class="filtro"
+        [(ngModel)]="filtro"
+        (keyup.enter)="buscar()"
+        placeholder="Nombre y apellidos"
+      >
+    </div>
+
+    <div class="grupo">
+      <label><input type="radio" name="estado" value="1" [(ngModel)]="estado" (ngModelChange)="buscar()"> Activos</label>
+      <label><input type="radio" name="estado" value="0" [(ngModel)]="estado" (ngModelChange)="buscar()"> Bajas</label>
+      <label><input type="radio" name="estado" value="T" [(ngModel)]="estado" (ngModelChange)="buscar()"> Todos</label>
+    </div>
+
+    <button class="boton-nuevo" (click)="abrirNuevo()">
+      <span class="mas">＋</span> Nuevo Autor
+    </button>
+
+  </div>
+
+  <table class="tabla">
+    <thead>
+      <tr>
+        <th>Apellidos y Nombres</th>
+        <th>Estado</th>
+        <th>M</th>
+        <th>B</th>
+        <th>H</th>
+        <th>V</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let f of filas">
+        <td class="nombre">{{ f.apellidosNombres }}</td>
+        <td class="centro">{{ f.estado === 1 ? '👍' : '👎' }}</td>
+        
+        <td class="centro"><button class="icono" title="Modificar" (click)="abrirModificar(f)">✏️</button></td>
+        
+        <td class="centro"><button class="icono" title="Eliminar" [disabled]="f.estado !== 1" (click)="eliminar(f)">🗑️</button></td>
+        
+        <td class="centro"><button class="icono" title="Habilitar" [disabled]="f.estado === 1" (click)="habilitar(f)">🔄</button></td>
+        
+        <td class="centro"><button class="icono" title="Ver / imprimir" (click)="ver(f)">🖨️</button></td>
+      </tr>
+    </tbody>
+  </table>
+
+  <p class="sin-datos" *ngIf="filas.length === 0">No hay autores para mostrar.</p>
+
+  <div class="paginador" *ngIf="paginas > 1">
+    <a (click)="irPagina(pagina - 1)">&lt;&lt;</a>
+    <a *ngFor="let n of paginasVisibles" [class.activa]="n === pagina" (click)="irPagina(n)">{{ n + 1 }}</a>
+    <a (click)="irPagina(pagina + 1)">&gt;&gt;</a>
+  </div>
+
+</fieldset>
+
+<div class="modal-fondo" *ngIf="mostrarForm">
+  <div class="modal-ventana">
+
+    <div class="modal-cabecera">
+      {{ codaEdicion === null ? 'Adicionar Nuevo Autor ..' : 'Modificar Datos del Autor ..' }}
+    </div>
+
+    <div class="modal-cuerpo">
+
+      <div class="fila">
+        <label>Nombre:</label>
+        <input type="text" [(ngModel)]="nuevo.nombre" maxlength="60">
+      </div>
+
+      <div class="fila">
+        <label>Ap. Paterno:</label>
+        <input type="text" [(ngModel)]="nuevo.ap" maxlength="40">
+      </div>
+
+      <div class="fila">
+        <label>Ap. Materno</label>
+        <input type="text" [(ngModel)]="nuevo.am" maxlength="40">
+      </div>
+
+      <div class="fila">
+        <label>Género:</label>
+        <div class="opciones">
+          <label><input type="radio" name="generoAutor" value="M" [(ngModel)]="nuevo.genero"> Masculino</label>
+          <label><input type="radio" name="generoAutor" value="F" [(ngModel)]="nuevo.genero"> Femenino</label>
+        </div>
+      </div>
+
+      <p class="error-texto" *ngIf="errorForm">{{ errorForm }}</p>
+
+    </div>
+
+    <div class="modal-botones">
+      <button class="boton-azul" [disabled]="guardando" (click)="guardar()">
+        {{ codaEdicion === null ? 'Guardar' : 'Modificar' }}
+      </button>
+      <button class="boton-azul" (click)="cerrarForm()">Cancelar</button>
+    </div>
+
+  </div>
+</div>
+
+<div class="modal-fondo" *ngIf="detalleVer">
+  <div class="modal-ventana">
+
+    <div class="modal-cabecera">Datos del Autor</div>
+
+    <div class="modal-cuerpo ver">
+      <p><b>Nombre:</b> {{ detalleVer.nombre }}</p>
+      <p><b>Ap. Paterno:</b> {{ detalleVer.ap || '-' }}</p>
+      <p><b>Ap. Materno:</b> {{ detalleVer.am || '-' }}</p>
+      <p><b>Género:</b> {{ textoGenero(detalleVer.genero) }}</p>
+      <p><b>Estado:</b> {{ detalleVer.estado === 1 ? 'Activo' : 'Baja' }}</p>
+    </div>
+
+    <div class="modal-botones">
+      <button class="boton-azul" (click)="imprimir()">Imprimir</button>
+      <button class="boton-azul" (click)="cerrarVer()">Cerrar</button>
+    </div>
+
+  </div>
+</div>
+
+<app-confirm-modal
+  [mensaje]="confirmMensaje"
+  (confirmado)="ejecutarConfirmacion()"
+  (cancelado)="cancelarConfirmacion()"
+></app-confirm-modal>

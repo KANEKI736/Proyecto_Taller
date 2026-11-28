@@ -1,0 +1,39 @@
+<div class="login-container">
+  <div class="login-box">
+    <h2>Conexión al sistema..</h2>
+
+    <form (ngSubmit)="onSubmit()">
+      <div class="form-group">
+        <label for="login">Usuario:</label>
+        <input
+          type="text"
+          id="login"
+          name="login"
+          [(ngModel)]="login"
+          required
+        />
+      </div>
+      <div class="form-group">
+        <label for="password">Password:</label>
+        <input
+          type="password"
+          id="password"
+          name="password"
+          [(ngModel)]="password"
+          required
+        />
+      </div>
+
+      <p class="error" *ngIf="mensajeError">{{ mensajeError }}</p>
+
+      <div class="login-actions">
+        <button type="submit" [disabled]="cargando">
+          {{ cargando ? 'Ingresando...' : 'Aceptar' }}
+        </button>
+        <button type="button" (click)="login = ''; password = ''; mensajeError = ''">
+          Cancelar
+        </button>
+      </div>
+    </form>
+  </div>
+</div>

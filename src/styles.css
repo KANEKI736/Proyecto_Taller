@@ -1,0 +1,83 @@
+
+.modal-fondo {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.35);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 300;
+}
+
+.modal-ventana {
+  width: 460px;
+  max-width: 92%;
+  max-height: 95vh;
+  overflow-y: auto;
+  background-color: #eeeeee;
+  border: 2px solid #555555;
+  border-radius: 20px;
+  box-shadow: 0 5px 20px rgba(0, 0, 0, 0.3);
+}
+
+.modal-chica {
+  width: 380px;
+}
+
+.modal-cabecera {
+  padding: 14px 16px;
+  border-bottom: 2px solid #888888;
+  font-size: 15px;
+  color: #173b5e;
+}
+
+.modal-cuerpo {
+  padding: 18px 28px 6px;
+}
+
+.modal-pregunta {
+  margin: 35px 20px 20px;
+  text-align: center;
+  font-size: 14px;
+  font-weight: bold;
+  color: #222222;
+}
+
+.modal-botones {
+  display: flex;
+  justify-content: center;
+  gap: 50px;
+  padding: 16px;
+}
+
+.boton-azul {
+  width: 97px;
+  height: 28px;
+  border: 1px solid #7296bc;
+  border-radius: 6px;
+  color: white;
+  font-size: 12px;
+  font-weight: bold;
+  cursor: pointer;
+  background: linear-gradient(to bottom, #9ec6f0, #2673c5);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.2);
+}
+
+.boton-azul:hover {
+  background: linear-gradient(to bottom, #b3d4f5, #1b5fa5);
+}
+
+.boton-azul:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+
+.error-texto {
+  margin: 8px 0 0;
+  text-align: center;
+  font-size: 12px;
+  color: #b00020;
+}

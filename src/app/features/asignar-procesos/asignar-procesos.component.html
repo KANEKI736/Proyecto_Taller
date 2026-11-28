@@ -1,0 +1,87 @@
+
+<fieldset class="gestion">
+
+  <legend>Asignación Procesos a un Menú:</legend>
+
+  <div class="paneles">
+
+    <div class="panel">
+      <h3>Lista de Menús</h3>
+
+      <div class="barra">
+        <div class="grupo">
+          <label>Filtro:</label>
+          <input type="text" class="filtro" [(ngModel)]="filtroMenu" (keyup.enter)="buscarMenus()">
+        </div>
+      </div>
+
+      <table class="tabla">
+        <thead>
+          <tr><th class="centro">#</th><th>LISTA DE MENÚS</th></tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let m of menus">
+            <td class="centro">
+              <input type="radio" name="menuElegido" [checked]="sel?.codigo === m.codigo"
+                     (change)="seleccionarMenu(m)" title="Seleccione el menú">
+            </td>
+            <td>{{ m.nombre }}</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <p class="sin-datos" *ngIf="menus.length === 0">No hay menús para mostrar.</p>
+
+      <div class="paginador" *ngIf="paginasMenu > 1">
+        <a (click)="irPaginaMenu(paginaMenu - 1)">&lt;&lt;</a>
+        <a *ngFor="let n of visiblesMenu" [class.activa]="n === paginaMenu" (click)="irPaginaMenu(n)">{{ n + 1 }}</a>
+        <a (click)="irPaginaMenu(paginaMenu + 1)">&gt;&gt;</a>
+      </div>
+    </div>
+
+    <div class="panel">
+      <h3>Lista de Procesos</h3>
+
+      <div class="barra">
+        <div class="grupo">
+          <label>Filtro:</label>
+          <input type="text" class="filtro" [(ngModel)]="filtroProc" (keyup.enter)="buscarProcesos()">
+        </div>
+        <div class="grupo">
+          <label><input type="radio" name="tipoProc" value="S" [(ngModel)]="tipo" (ngModelChange)="buscarProcesos()"> SI asignados</label>
+          <label><input type="radio" name="tipoProc" value="N" [(ngModel)]="tipo" (ngModelChange)="buscarProcesos()"> NO asignados</label>
+          <label><input type="radio" name="tipoProc" value="T" [(ngModel)]="tipo" (ngModelChange)="buscarProcesos()"> Todos</label>
+        </div>
+      </div>
+
+      <div class="aviso" *ngIf="aviso">{{ aviso }}</div>
+
+      <table class="tabla">
+        <thead>
+          <tr><th class="centro">#</th><th>LISTA DE PROCESOS</th></tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let p of procesos">
+            <td class="centro">
+              <input type="checkbox" [checked]="p.asignado"
+                     [disabled]="!sel" (change)="cambiar(p, $event)"
+                     title="Marque para asignar al menú seleccionado">
+            </td>
+            <td>{{ p.nombre }}</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <p class="sin-datos" *ngIf="!sel">Seleccione un menú de la lista izquierda.</p>
+      <p class="sin-datos" *ngIf="sel && procesos.length === 0">No hay procesos para mostrar.</p>
+
+      <div class="paginador" *ngIf="paginasProc > 1">
+        <a (click)="irPaginaProc(paginaProc - 1)">&lt;&lt;</a>
+        <a *ngFor="let n of visiblesProc" [class.activa]="n === paginaProc" (click)="irPaginaProc(n)">{{ n + 1 }}</a>
+        <a (click)="irPaginaProc(paginaProc + 1)">&gt;&gt;</a>
+      </div>
+    </div>
+
+  </div>
+
+</fieldset>

@@ -1,0 +1,100 @@
+ 
+<fieldset class="gestion">
+
+  <p class="aviso" *ngIf="aviso">{{ aviso }}</p>
+
+
+  <legend>Gestión Editoriales :</legend>
+
+  <div class="barra">
+
+    <div class="grupo">
+      <label>Filtro:</label>
+      <input
+        type="text"
+        class="filtro"
+        [(ngModel)]="filtro"
+        (keyup.enter)="buscar()"
+        placeholder="Nombre"
+      >
+    </div>
+
+    <div class="grupo">
+      <label><input type="radio" name="estado" value="1" [(ngModel)]="estado" (ngModelChange)="buscar()"> Activos</label>
+      <label><input type="radio" name="estado" value="0" [(ngModel)]="estado" (ngModelChange)="buscar()"> Bajas</label>
+      <label><input type="radio" name="estado" value="T" [(ngModel)]="estado" (ngModelChange)="buscar()"> Todos</label>
+    </div>
+
+    <button class="boton-nuevo" (click)="abrirNuevo()">
+      <span class="mas">＋</span> Nueva Editorial
+    </button>
+
+  </div>
+
+  <table class="tabla">
+    <thead>
+      <tr>
+        <th>Nombre de la Editorial</th>
+        <th>Estado</th>
+        <th>M</th>
+        <th>B</th>
+        <th>H</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let f of filas">
+        <td class="nombre">{{ f.nombre }}</td>
+        <td class="centro">{{ f.estado === 1 ? '👍' : '👎' }}</td>
+       
+        <td class="centro"><button class="icono" title="Modificar" (click)="abrirModificar(f)">✏️</button></td>
+       
+        <td class="centro"><button class="icono" title="Eliminar" [disabled]="f.estado !== 1" (click)="eliminar(f)">🗑️</button></td>
+        
+        <td class="centro"><button class="icono" title="Habilitar" [disabled]="f.estado === 1" (click)="habilitar(f)">🔄</button></td>
+      </tr>
+    </tbody>
+  </table>
+
+  <p class="sin-datos" *ngIf="filas.length === 0">No hay registros para mostrar.</p>
+
+  <div class="paginador" *ngIf="paginas > 1">
+    <a (click)="irPagina(pagina - 1)">&lt;&lt;</a>
+    <a *ngFor="let n of paginasVisibles" [class.activa]="n === pagina" (click)="irPagina(n)">{{ n + 1 }}</a>
+    <a (click)="irPagina(pagina + 1)">&gt;&gt;</a>
+  </div>
+
+</fieldset>
+
+<div class="modal-fondo" *ngIf="mostrarForm">
+  <div class="modal-ventana">
+
+    <div class="modal-cabecera">
+      {{ idEdicion === null ? 'Adicionar Editoriales ..' : 'Modificar Datos de la Editorial ..' }}
+    </div>
+
+    <div class="modal-cuerpo">
+
+      <div class="fila">
+        <label>Nombre de la Editorial :</label>
+        <input type="text" [(ngModel)]="nombre" maxlength="40" (keyup.enter)="guardar()">
+      </div>
+
+      <p class="error-texto" *ngIf="errorForm">{{ errorForm }}</p>
+
+    </div>
+
+    <div class="modal-botones">
+      <button class="boton-azul" [disabled]="guardando" (click)="guardar()">
+        {{ idEdicion === null ? 'Guardar' : 'Modificar' }}
+      </button>
+      <button class="boton-azul" (click)="cerrarForm()">Cancelar</button>
+    </div>
+
+  </div>
+</div>
+
+<app-confirm-modal
+  [mensaje]="confirmMensaje"
+  (confirmado)="ejecutarConfirmacion()"
+  (cancelado)="cancelarConfirmacion()"
+></app-confirm-modal>

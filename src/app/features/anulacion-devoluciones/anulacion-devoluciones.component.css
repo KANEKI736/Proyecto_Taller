@@ -1,0 +1,44 @@
+
+.barra {
+  gap: 12px 16px;
+}
+
+.filtro-fecha {
+  height: 24px;
+  padding: 2px 6px;
+  border: 1px solid #b7bdc5;
+}
+
+.fila-seleccionada {
+  background-color: #e8f1fa;
+}
+
+.detalle-anulacion {
+  margin-top: 20px;
+  padding-top: 12px;
+  border-top: 1px solid #cccccc;
+  text-align: center;
+}
+
+.titulo-detalle {
+  margin: 0 0 10px;
+  font-size: 13px;
+  font-weight: bold;
+  color: #173b5e;
+}
+
+.tabla-detalle {
+  width: auto;
+  min-width: 420px;
+  margin: 0 auto;
+}
+
+.aviso {
+  margin: 6px 0 10px;
+  padding: 6px 10px;
+  border: 1px solid #e0c36b;
+  border-radius: 4px;
+  background-color: #fff9df;
+  color: #6b5310;
+  font-size: 12px;
+}

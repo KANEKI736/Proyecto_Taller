@@ -1,0 +1,101 @@
+
+<fieldset class="gestion">
+
+  <legend>Gestión Búsquedas:</legend>
+
+  <div class="buscar">
+    <h3>Buscar Ejemplares por:</h3>
+
+    <div class="campo">
+      <label>Título:</label>
+      <input type="text" [(ngModel)]="titulo" (keyup.enter)="buscar()">
+    </div>
+
+    <div class="campo">
+      <label>Autor:</label>
+      <input type="text" [(ngModel)]="autor" (keyup.enter)="buscar()">
+    </div>
+
+    <div class="campo">
+      <label>Áreas:</label>
+      <select [(ngModel)]="area" (ngModelChange)="buscar()">
+        <option [ngValue]="0">Seleccionar una Área ..</option>
+        <option *ngFor="let a of opciones.areas" [ngValue]="a.codigo">{{ a.nombre }}</option>
+      </select>
+    </div>
+
+    <div class="campo">
+      <label>Editoriales:</label>
+      <select [(ngModel)]="editorial" (ngModelChange)="buscar()">
+        <option [ngValue]="0">Seleccionar una Editorial ..</option>
+        <option *ngFor="let e of opciones.editoriales" [ngValue]="e.codigo">{{ e.nombre }}</option>
+      </select>
+    </div>
+
+    <div class="campo">
+      <label>Tipos:</label>
+      <select [(ngModel)]="tipo" (ngModelChange)="buscar()">
+        <option [ngValue]="0">Seleccionar un Tipo ..</option>
+        <option *ngFor="let t of opciones.tipos" [ngValue]="t.codigo">{{ t.nombre }}</option>
+      </select>
+    </div>
+
+    <button class="boton-azul" (click)="buscar()">Buscar</button>
+  </div>
+
+  <div class="resultados">
+    <h3>Resultados de Busqueda:</h3>
+
+    <p class="cantidades">[ Cantidades encontradas: <b>{{ total }}</b> .. ]</p>
+
+    <div class="aviso" *ngIf="aviso">{{ aviso }}</div>
+
+    <table class="tabla">
+      <thead>
+        <tr>
+          <th class="centro">#</th>
+          <th>EJEMPLARES ENCONTRADOS</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let f of filas; let i = index">
+          <td class="centro">{{ i + 1 + pagina * 10 }}</td>
+          <td>
+            <a href="#" (click)="ver(f); $event.preventDefault()">{{ f.titulo }}</a>
+            <br>
+            <span class="detalle">[{{ f.autores }}, {{ f.editorial }}, {{ f.fechapub || '-' }}, {{ f.area }}, {{ f.tipo }}]</span>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+
+    <p class="sin-datos" *ngIf="filas.length === 0">No se encontraron ejemplares digitales.</p>
+
+    <div class="paginador" *ngIf="paginas > 1">
+      <a (click)="irPagina(pagina - 1)">&lt;&lt;</a>
+      <a *ngFor="let n of visibles" [class.activa]="n === pagina" (click)="irPagina(n)">{{ n + 1 }}</a>
+      <a (click)="irPagina(pagina + 1)">&gt;&gt;</a>
+    </div>
+  </div>
+
+</fieldset>
+
+<div class="modal-fondo" *ngIf="seleccionado">
+  <div class="modal-ventana modal-vista">
+
+    <div class="modal-cabecera">Vista Ejemplar: {{ seleccionado.titulo }}</div>
+
+    <div class="modal-cuerpo">
+      <iframe
+        class="visor"
+        [src]="urlDocumento(seleccionado.codt)"
+        title="Vista del ejemplar seleccionado"
+      ></iframe>
+    </div>
+
+    <div class="modal-botones">
+      <button class="boton-azul" (click)="cerrarVer()">Cerrar</button>
+    </div>
+
+  </div>
+</div>

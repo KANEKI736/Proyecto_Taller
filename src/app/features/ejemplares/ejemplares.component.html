@@ -1,0 +1,212 @@
+
+<fieldset class="gestion">
+
+  <legend>Gestión Ejemplares:</legend>
+
+  <div class="barra">
+
+    <div class="grupo">
+      <label>Filtro:</label>
+      <input
+        type="text"
+        class="filtro"
+        [(ngModel)]="filtro"
+        (keyup.enter)="buscar()"
+        placeholder="Título o autor"
+      >
+    </div>
+
+    <div class="grupo">
+      <label>Editorial:</label>
+      <select [(ngModel)]="editorial" (ngModelChange)="buscar()">
+        <option [ngValue]="0">Editoriales..</option>
+        <option *ngFor="let e of opciones.editoriales" [ngValue]="e.codigo">{{ e.nombre }}</option>
+      </select>
+    </div>
+
+    <div class="grupo">
+      <label>Áreas:</label>
+      <select [(ngModel)]="area" (ngModelChange)="buscar()">
+        <option [ngValue]="0">Áreas ..</option>
+        <option *ngFor="let a of opciones.areas" [ngValue]="a.codigo">{{ a.nombre }}</option>
+      </select>
+    </div>
+
+    <div class="grupo">
+      <label>Tipos:</label>
+      <select [(ngModel)]="tipo" (ngModelChange)="buscar()">
+        <option [ngValue]="0">Tipos ..</option>
+        <option *ngFor="let t of opciones.tipos" [ngValue]="t.codigo">{{ t.nombre }}</option>
+      </select>
+    </div>
+
+    <div class="grupo">
+      <label><input type="radio" name="estadoTexto" value="1" [(ngModel)]="estado" (ngModelChange)="buscar()"> Activos</label>
+      <label><input type="radio" name="estadoTexto" value="0" [(ngModel)]="estado" (ngModelChange)="buscar()"> Bajas</label>
+      <label><input type="radio" name="estadoTexto" value="T" [(ngModel)]="estado" (ngModelChange)="buscar()"> Todos</label>
+    </div>
+
+  </div>
+
+  <table class="tabla">
+    <thead>
+      <tr>
+        <th class="centro">#</th>
+        <th>Título</th>
+        <th>Área</th>
+        <th>Editorial</th>
+        <th>Tipos</th>
+        <th>Estado</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let f of filas" [class.fila-seleccionada]="textoSel?.codt === f.codt">
+        <td class="centro">
+          <input
+            type="radio"
+            name="textoElegido"
+            [checked]="textoSel?.codt === f.codt"
+            (change)="seleccionarTexto(f)"
+            title="Elegir este texto"
+          >
+        </td>
+        <td class="nombre">{{ f.titulo }}</td>
+        <td>{{ f.area }}</td>
+        <td>{{ f.editorial }}</td>
+        <td>{{ f.tipo }}</td>
+        <td class="centro">{{ f.estado === 1 ? '👍' : '👎' }}</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <p class="sin-datos" *ngIf="filas.length === 0">No hay textos para mostrar.</p>
+
+  <div class="paginador" *ngIf="paginas > 1">
+    <a (click)="irPagina(pagina - 1)">&lt;&lt;</a>
+    <a *ngFor="let n of paginasVisibles" [class.activa]="n === pagina" (click)="irPagina(n)">{{ n + 1 }}</a>
+    <a (click)="irPagina(pagina + 1)">&gt;&gt;</a>
+  </div>
+
+  <div class="detalle-ejemplares">
+
+    <h3 class="titulo-detalle">::: DETALLE DE EJEMPLARES :::</h3>
+
+    <div class="barra barra-detalle">
+
+      <div class="grupo">
+        <label><input type="radio" name="estadoEj" value="1" [(ngModel)]="estadoEj" (ngModelChange)="cambiarEstadoEj()"> Activos</label>
+        <label><input type="radio" name="estadoEj" value="0" [(ngModel)]="estadoEj" (ngModelChange)="cambiarEstadoEj()"> Bajas</label>
+      </div>
+
+      <button class="boton-nuevo" (click)="abrirNuevo()">
+        <span class="mas">＋</span> Nuevo Ejemplar
+      </button>
+
+    </div>
+
+    <div class="aviso" *ngIf="aviso">{{ aviso }}</div>
+
+    <p class="sin-datos" *ngIf="!textoSel">
+      Seleccione un texto en la lista superior para gestionar sus ejemplares.
+    </p>
+
+    <ng-container *ngIf="textoSel">
+
+      <p class="texto-elegido">Texto: <b>{{ textoSel.titulo }}</b></p>
+
+      <table class="tabla tabla-detalle">
+        <thead>
+          <tr>
+            <th>Codinv.</th>
+            <th>Disponible</th>
+            <th>Estado</th>
+            <th class="centro">M</th>
+            <th class="centro">B</th>
+            <th class="centro">H</th>
+            <th class="centro">V</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let e of filasEj">
+            <td class="nombre">{{ e.codinv }}</td>
+            <td>{{ e.disponible === 1 ? 'Libre' : 'Ocupado' }}</td>
+            <td class="centro">{{ e.estado === 1 ? '👍' : '👎' }}</td>
+            
+            <td class="centro"><button class="icono" title="Modificar" (click)="abrirModificar(e)">✏️</button></td>
+            
+            <td class="centro"><button class="icono" title="Eliminar" [disabled]="e.estado !== 1" (click)="eliminar(e)">🗑️</button></td>
+            
+            <td class="centro"><button class="icono" title="Habilitar" [disabled]="e.estado === 1" (click)="habilitar(e)">🔄</button></td>
+            
+            <td class="centro"><button class="icono" title="Ver / imprimir" (click)="ver(e)">🖨️</button></td>
+          </tr>
+        </tbody>
+      </table>
+
+      <p class="sin-datos" *ngIf="filasEj.length === 0">No hay ejemplares para mostrar.</p>
+
+      <div class="paginador" *ngIf="paginasEj > 1">
+        <a (click)="irPaginaEj(paginaEj - 1)">&lt;&lt;</a>
+        <a *ngFor="let n of paginasVisiblesEj" [class.activa]="n === paginaEj" (click)="irPaginaEj(n)">{{ n + 1 }}</a>
+        <a (click)="irPaginaEj(paginaEj + 1)">&gt;&gt;</a>
+      </div>
+
+    </ng-container>
+
+  </div>
+
+</fieldset>
+
+<div class="modal-fondo" *ngIf="mostrarForm">
+  <div class="modal-ventana modal-ejemplar">
+
+    <div class="modal-cabecera">
+      {{ codinvEdicion === null ? 'Adicionar Nuevo Ejemplar ..' : 'Modificar Datos del Ejemplar ..' }}
+    </div>
+
+    <div class="modal-cuerpo">
+
+      <div class="campo">
+        <label>Nro. Inventario:</label>
+        <input type="number" [(ngModel)]="form.codinv" min="1" step="1">
+      </div>
+
+      <p class="error-texto" *ngIf="errorForm">{{ errorForm }}</p>
+
+    </div>
+
+    <div class="modal-botones">
+      <button class="boton-azul" [disabled]="guardando" (click)="guardar()">
+        {{ codinvEdicion === null ? 'Guardar' : 'Modificar' }}
+      </button>
+      <button class="boton-azul" (click)="cerrarForm()">Cancelar</button>
+    </div>
+
+  </div>
+</div>
+
+<div class="modal-fondo" *ngIf="detalleVer">
+  <div class="modal-ventana modal-ejemplar">
+
+    <div class="modal-cabecera">Datos del Ejemplar</div>
+
+    <div class="modal-cuerpo ver">
+      <p><b>Texto:</b> {{ textoSel?.titulo }}</p>
+      <p><b>Nro. de inventario:</b> {{ detalleVer.codinv }}</p>
+      <p><b>Disponible:</b> {{ detalleVer.disponible === 1 ? 'Libre' : 'Ocupado' }}</p>
+      <p><b>Estado:</b> {{ detalleVer.estado === 1 ? '👍' : '👎' }}</p>
+    </div>
+
+    <div class="modal-botones">
+      <button class="boton-azul" (click)="imprimir()">Imprimir</button>
+      <button class="boton-azul" (click)="cerrarVer()">Cerrar</button>
+    </div>
+
+  </div>
+</div>
+
+<app-confirm-modal
+  [mensaje]="confirmMensaje"
+  (confirmado)="ejecutarConfirmacion()"
+  (cancelado)="cancelarConfirmacion()"
+></app-confirm-modal>

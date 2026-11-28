@@ -1,0 +1,81 @@
+
+.barra {
+  gap: 12px 16px;
+}
+
+.grupo select {
+  max-width: 150px;
+}
+
+.fila-seleccionada {
+  background-color: #e8f1fa;
+}
+
+.detalle-ejemplares {
+  margin-top: 20px;
+  padding-top: 12px;
+  border-top: 1px solid #cccccc;
+}
+
+.titulo-detalle {
+  margin: 0 0 10px;
+  text-align: center;
+  font-size: 13px;
+  font-weight: bold;
+  color: #173b5e;
+}
+
+.barra-detalle {
+  justify-content: flex-start;
+  margin-bottom: 8px;
+}
+
+.texto-elegido {
+  margin: 0 0 8px;
+  text-align: center;
+  font-size: 13px;
+  color: #333333;
+}
+
+.tabla-detalle {
+  width: auto;
+  min-width: 540px;
+  margin: 0 auto;
+}
+
+.modal-ejemplar {
+  width: 380px;
+}
+
+.campo {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  font-size: 13px;
+  color: #333333;
+}
+
+.campo input[type="number"] {
+  width: 180px;
+  height: 26px;
+  padding: 3px 6px;
+  border: 1px solid #b7bdc5;
+  background-color: white;
+  font-size: 13px;
+}
+
+.aviso {
+  margin: 6px 0 10px;
+  padding: 6px 10px;
+  border: 1px solid #e0c36b;
+  border-radius: 4px;
+  background-color: #fff9df;
+  color: #6b5310;
+  font-size: 12px;
+  text-align: center;
+}
+
+.ver p {
+  margin: 6px 0;
+  font-size: 13px;
+}

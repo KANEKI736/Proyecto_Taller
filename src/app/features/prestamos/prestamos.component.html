@@ -1,0 +1,237 @@
+
+<fieldset class="gestion">
+
+  <legend>Gestión Préstamos:</legend>
+
+  <div class="barra">
+
+    <div class="grupo">
+      <label>Fecha Inicio:</label>
+      <input type="date" class="filtro-fecha" [(ngModel)]="finicio" (ngModelChange)="buscar()">
+    </div>
+
+    <div class="grupo">
+      <label>Fecha Fin:</label>
+      <input type="date" class="filtro-fecha" [(ngModel)]="ffin" (ngModelChange)="buscar()">
+    </div>
+
+    <div class="grupo">
+      <label>Estudiante:</label>
+      <input
+        type="text"
+        class="filtro"
+        [(ngModel)]="filtro"
+        (keyup.enter)="buscar()"
+        placeholder="Nombre y apellido"
+      >
+    </div>
+
+    <div class="grupo">
+      <label><input type="radio" name="estado" value="1" [(ngModel)]="estado" (ngModelChange)="buscar()"> Activos</label>
+      <label><input type="radio" name="estado" value="0" [(ngModel)]="estado" (ngModelChange)="buscar()"> Bajas</label>
+      <label><input type="radio" name="estado" value="T" [(ngModel)]="estado" (ngModelChange)="buscar()"> Todos</label>
+    </div>
+
+    <button class="boton-nuevo" (click)="abrirNuevo()">
+      <span class="mas">＋</span> Nuevo Préstamo
+    </button>
+
+  </div>
+
+  <table class="tabla">
+    <thead>
+      <tr>
+        <th class="centro">#</th>
+        <th>CodPres.</th>
+        <th>Fecha</th>
+        <th>Fecha Ini</th>
+        <th>Fecha Fin</th>
+        <th>Tipo</th>
+        <th>Estudiante</th>
+        <th>Estado</th>
+        <th class="centro">B</th>
+        <th class="centro">V</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let p of filas" [class.fila-seleccionada]="prestamoSel?.codp === p.codp">
+        <td class="centro">
+          <input
+            type="radio"
+            name="prestamoElegido"
+            [checked]="prestamoSel?.codp === p.codp"
+            (change)="seleccionarPrestamo(p)"
+            title="Elegir este préstamo"
+          >
+        </td>
+        <td class="nombre">{{ p.codp }}</td>
+        <td>{{ p.fecha }}</td>
+        <td>{{ p.fini }}</td>
+        <td>{{ p.ffin }}</td>
+        <td>{{ p.tipopres === 1 ? 'Domicilio' : 'En Sala' }}</td>
+        <td>{{ p.estudiante }}</td>
+        <td class="centro">{{ p.estado === 1 ? '👍' : '👎' }}</td>
+        
+        <td class="centro"><button class="icono" title="Eliminar" [disabled]="p.estado !== 1" (click)="eliminar(p)">🗑️</button></td>
+        
+        <td class="centro"><button class="icono" title="Ver / imprimir comprobante" (click)="ver(p.codp)">🖨️</button></td>
+      </tr>
+    </tbody>
+  </table>
+
+  <p class="sin-datos" *ngIf="filas.length === 0">No hay préstamos para mostrar.</p>
+
+  <div class="paginador" *ngIf="paginas > 1">
+    <a (click)="irPagina(pagina - 1)">&lt;&lt;</a>
+    <a *ngFor="let n of paginasVisibles" [class.activa]="n === pagina" (click)="irPagina(n)">{{ n + 1 }}</a>
+    <a (click)="irPagina(pagina + 1)">&gt;&gt;</a>
+  </div>
+
+  <div class="detalle-prestamo">
+
+    <h3 class="titulo-detalle">::: DETALLE DE PRESTAMO :::</h3>
+
+    <div class="aviso" *ngIf="aviso">{{ aviso }}</div>
+
+    <p class="sin-datos" *ngIf="!prestamoSel">
+      Seleccione un préstamo en la lista superior para ver el detalle.
+    </p>
+
+    <ng-container *ngIf="detalle">
+
+      <p class="prestamo-elegido">
+        Préstamo Nro. <b>{{ detalle.codp }}</b> — {{ detalle.estudiante }}
+        — {{ detalle.tipopres === 1 ? 'Domicilio' : 'En Sala' }}
+      </p>
+
+      <table class="tabla tabla-detalle">
+        <thead>
+          <tr>
+            <th>Cod.Inv.</th>
+            <th>Título Ejemplar</th>
+            <th>Estado</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let e of detalle.ejemplares">
+            <td class="nombre">{{ e.codinv }}</td>
+            <td>{{ e.titulo }}</td>
+            
+            <td class="centro">{{ e.estado === 1 ? '🔒' : '🔓' }}</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <p class="sin-datos" *ngIf="detalle.ejemplares.length === 0">Este préstamo no tiene ejemplares.</p>
+
+    </ng-container>
+
+  </div>
+
+</fieldset>
+
+<div class="modal-fondo" *ngIf="mostrarForm">
+  <div class="modal-ventana modal-prestamo">
+
+    <div class="modal-cabecera">Nuevo Préstamo ..</div>
+
+    <div class="modal-cuerpo">
+
+      <div class="grilla">
+        <div class="campo">
+          <label>Fecha:</label>
+          <input type="date" [(ngModel)]="form.fecha">
+        </div>
+        <div class="campo">
+          <label>Fecha Inicio:</label>
+          <input type="date" [(ngModel)]="form.fini">
+        </div>
+        <div class="campo">
+          <label>Fecha Fin:</label>
+          <input type="date" [(ngModel)]="form.ffin">
+        </div>
+      </div>
+
+      <div class="campo">
+        <label>Tipo Préstamo:</label>
+        <div class="opciones">
+          <label><input type="radio" name="tipoPres" [value]="2" [(ngModel)]="form.tipopres"> En Sala</label>
+          <label><input type="radio" name="tipoPres" [value]="1" [(ngModel)]="form.tipopres"> Domicilio</label>
+        </div>
+      </div>
+
+      <div class="campo">
+        <label>Estudiante:</label>
+        <select [(ngModel)]="form.ci">
+          <option [ngValue]="null">Seleccionar Estudiante</option>
+          <option *ngFor="let e of opciones.estudiantes" [ngValue]="e.codigo">{{ e.nombre }}</option>
+        </select>
+      </div>
+
+      <div class="ejemplares">
+        <div class="ejemplares-cabecera">
+          <button type="button" class="boton-mas" title="Ingresa nueva fila para nuevo Ejemplar" (click)="agregarEjemplar()">＋</button>
+          <span>DETALLE EJEMPLARES:</span>
+        </div>
+        <div class="ejemplares-lista">
+          <div class="ejemplares-fila" *ngFor="let ej of ejemplaresSel; let i = index; trackBy: porIndice">
+            <select [(ngModel)]="ejemplaresSel[i]">
+              <option [ngValue]="null">Cod. Inv.</option>
+              <option *ngFor="let op of opciones.ejemplares" [ngValue]="op.codigo">{{ op.codigo }}</option>
+            </select>
+            <input type="text" [value]="tituloEjemplar(ej)" readonly placeholder="Título Ejemplar">
+            <button type="button" class="boton-quitar" title="Eliminar el ejemplar seleccionado" (click)="quitarEjemplar(i)">✖</button>
+          </div>
+        </div>
+      </div>
+
+      <p class="error-texto" *ngIf="errorForm">{{ errorForm }}</p>
+
+    </div>
+
+    <div class="modal-botones">
+      <button class="boton-azul" [disabled]="guardando" (click)="guardar()">Guardar</button>
+      <button class="boton-azul" (click)="cerrarForm()">Cancelar</button>
+    </div>
+
+  </div>
+</div>
+
+<div class="modal-fondo" *ngIf="detalleVer">
+  <div class="modal-ventana modal-prestamo">
+
+    <div class="modal-cabecera">Comprobante de Préstamo</div>
+
+    <div class="modal-cuerpo ver">
+      <p><b>Préstamo Nro.:</b> {{ detalleVer.codp }}</p>
+      <p><b>Fecha:</b> {{ detalleVer.fecha }}</p>
+      <p><b>Fecha inicio:</b> {{ detalleVer.fini }}</p>
+      <p><b>Fecha fin:</b> {{ detalleVer.ffin }}</p>
+      <p><b>Tipo:</b> {{ detalleVer.tipopres === 1 ? 'Domicilio' : 'En Sala' }}</p>
+      <p><b>Estudiante:</b> {{ detalleVer.estudiante }}</p>
+      <p><b>Registrado por:</b> {{ detalleVer.login }}</p>
+      <table class="tabla">
+        <thead><tr><th>Cod. Inv.</th><th>Título del ejemplar</th><th>Estado</th></tr></thead>
+        <tbody>
+          <tr *ngFor="let e of detalleVer.ejemplares">
+            <td>{{ e.codinv }}</td>
+            <td>{{ e.titulo }}</td>
+            <td>{{ e.estado === 1 ? 'Prestado' : 'Devuelto' }}</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="modal-botones">
+      <button class="boton-azul" (click)="imprimir()">Imprimir</button>
+      <button class="boton-azul" (click)="cerrarVer()">Cerrar</button>
+    </div>
+
+  </div>
+</div>
+
+<app-confirm-modal
+  [mensaje]="confirmMensaje"
+  (confirmado)="ejecutarConfirmacion()"
+  (cancelado)="cancelarConfirmacion()"
+></app-confirm-modal>

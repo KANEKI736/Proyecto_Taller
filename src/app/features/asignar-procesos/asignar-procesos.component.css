@@ -1,0 +1,48 @@
+﻿
+.paneles {
+  display: flex;
+  gap: 20px;
+  align-items: flex-start;
+}
+
+.panel {
+  flex: 1;
+  min-width: 0;
+}
+
+.panel h3 {
+  margin: 0 0 8px;
+  text-align: center;
+  font-size: 14px;
+  color: #173b5e;
+}
+
+.panel .barra {
+  gap: 8px 12px;
+  margin-bottom: 8px;
+}
+
+.panel .filtro {
+  width: 140px;
+}
+
+.panel .tabla {
+  font-size: 12px;
+}
+
+.panel .tabla th,
+.panel .tabla td {
+  padding: 3px 5px;
+}
+
+.aviso {
+  margin: 6px 0 10px;
+  padding: 6px 10px;
+  border: 1px solid #e0c36b;
+  border-radius: 4px;
+  background-color: #fff9df;
+  color: #6b5310;
+  font-size: 12px;
+  text-align: center;
+}
+

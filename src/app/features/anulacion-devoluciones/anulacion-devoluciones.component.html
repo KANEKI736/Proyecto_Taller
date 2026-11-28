@@ -1,0 +1,105 @@
+
+<fieldset class="gestion">
+
+  <legend>Anular Devoluciones:</legend>
+
+  <div class="barra">
+
+    <div class="grupo">
+      <label>Fecha Inicio:</label>
+      <input type="date" class="filtro-fecha" [(ngModel)]="finicio" (ngModelChange)="buscar()">
+    </div>
+
+    <div class="grupo">
+      <label>Fecha Fin:</label>
+      <input type="date" class="filtro-fecha" [(ngModel)]="ffin" (ngModelChange)="buscar()">
+    </div>
+
+    <div class="grupo">
+      <label>Estudiante:</label>
+      <input type="text" class="filtro" [(ngModel)]="filtro"
+             (keyup.enter)="buscar()" placeholder="Nombre y apellido">
+    </div>
+
+    <div class="grupo">
+      <label><input type="radio" name="estado" value="1" [(ngModel)]="estado" (ngModelChange)="buscar()"> Activos</label>
+      <label><input type="radio" name="estado" value="0" [(ngModel)]="estado" (ngModelChange)="buscar()"> Bajas</label>
+      <label><input type="radio" name="estado" value="T" [(ngModel)]="estado" (ngModelChange)="buscar()"> Todos</label>
+    </div>
+
+  </div>
+
+  <table class="tabla">
+    <thead>
+      <tr>
+        <th class="centro">#</th>
+        <th>Cod.Dev.</th>
+        <th>Fecha</th>
+        <th>Estudiante</th>
+        <th>Cod.Pres.</th>
+        <th>Estado</th>
+        <th class="centro">B</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let d of filas" [class.fila-seleccionada]="sel?.codd === d.codd">
+        <td class="centro">
+          <input type="radio" name="devolucionElegida"
+                 [checked]="sel?.codd === d.codd"
+                 (change)="seleccionar(d)" title="Elegir esta devolución">
+        </td>
+        <td class="nombre">{{ d.codd }}</td>
+        <td>{{ d.fecha }}</td>
+        <td>{{ d.estudiante }}</td>
+        <td>{{ d.codp }}</td>
+        <td class="centro">{{ d.estado === 1 ? '👍' : '👎' }}</td>
+        
+        <td class="centro"><button class="icono" title="Anular devolución"
+              [disabled]="d.estado !== 1" (click)="anular(d)">🗑️</button></td>
+      </tr>
+    </tbody>
+  </table>
+
+  <p class="sin-datos" *ngIf="filas.length === 0">No hay devoluciones para mostrar.</p>
+
+  <div class="paginador" *ngIf="paginas > 1">
+    <a (click)="irPagina(pagina - 1)">&lt;&lt;</a>
+    <a *ngFor="let n of paginasVisibles" [class.activa]="n === pagina" (click)="irPagina(n)">{{ n + 1 }}</a>
+    <a (click)="irPagina(pagina + 1)">&gt;&gt;</a>
+  </div>
+
+  <div class="detalle-anulacion">
+
+    <h3 class="titulo-detalle">DETALLE DE DEVOLUCIONES:</h3>
+
+    <div class="aviso" *ngIf="aviso">{{ aviso }}</div>
+
+    <p class="sin-datos" *ngIf="!sel">
+      Seleccione una devolución para ver los ejemplares devueltos.
+    </p>
+
+    <ng-container *ngIf="detalle">
+      <table class="tabla tabla-detalle">
+        <thead>
+          <tr>
+            <th>Título Ejemplar</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let e of detalle.ejemplares">
+            <td>{{ e.nombre }}</td>
+          </tr>
+        </tbody>
+      </table>
+      <p class="sin-datos" *ngIf="detalle.ejemplares.length === 0">No hay ejemplares devueltos.</p>
+    </ng-container>
+
+  </div>
+
+</fieldset>
+
+<app-confirm-modal
+  [mensaje]="confirmMensaje"
+  (confirmado)="ejecutarConfirmacion()"
+  (cancelado)="cancelarConfirmacion()"
+></app-confirm-modal>

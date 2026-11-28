@@ -1,0 +1,87 @@
+
+<fieldset class="gestion">
+
+  <legend>Asignación Menús a un Rol:</legend>
+
+  <div class="paneles">
+
+    <div class="panel">
+      <h3>Lista de Roles</h3>
+
+      <div class="barra">
+        <div class="grupo">
+          <label>Filtro:</label>
+          <input type="text" class="filtro" [(ngModel)]="filtroRol" (keyup.enter)="buscarRoles()">
+        </div>
+      </div>
+
+      <table class="tabla">
+        <thead>
+          <tr><th class="centro">#</th><th>LISTA DE ROLES</th></tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let r of roles">
+            <td class="centro">
+              <input type="radio" name="rolElegido" [checked]="sel?.codigo === r.codigo"
+                     (change)="seleccionarRol(r)" title="Seleccione el rol">
+            </td>
+            <td>{{ r.nombre }}</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <p class="sin-datos" *ngIf="roles.length === 0">No hay roles para mostrar.</p>
+
+      <div class="paginador" *ngIf="paginasRol > 1">
+        <a (click)="irPaginaRol(paginaRol - 1)">&lt;&lt;</a>
+        <a *ngFor="let n of visiblesRol" [class.activa]="n === paginaRol" (click)="irPaginaRol(n)">{{ n + 1 }}</a>
+        <a (click)="irPaginaRol(paginaRol + 1)">&gt;&gt;</a>
+      </div>
+    </div>
+
+    <div class="panel">
+      <h3>Lista de Menús</h3>
+
+      <div class="barra">
+        <div class="grupo">
+          <label>Filtro:</label>
+          <input type="text" class="filtro" [(ngModel)]="filtroMenu" (keyup.enter)="buscarMenus()">
+        </div>
+        <div class="grupo">
+          <label><input type="radio" name="tipoMenu" value="S" [(ngModel)]="tipo" (ngModelChange)="buscarMenus()"> SI asignados</label>
+          <label><input type="radio" name="tipoMenu" value="N" [(ngModel)]="tipo" (ngModelChange)="buscarMenus()"> NO asignados</label>
+          <label><input type="radio" name="tipoMenu" value="T" [(ngModel)]="tipo" (ngModelChange)="buscarMenus()"> Todos</label>
+        </div>
+      </div>
+
+      <div class="aviso" *ngIf="aviso">{{ aviso }}</div>
+
+      <table class="tabla">
+        <thead>
+          <tr><th class="centro">#</th><th>LISTA DE MENÚS</th></tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let m of menus">
+            <td class="centro">
+              <input type="checkbox" [checked]="m.asignado"
+                     [disabled]="!sel" (change)="cambiar(m, $event)"
+                     title="Marque para asignar al rol seleccionado">
+            </td>
+            <td>{{ m.nombre }}</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <p class="sin-datos" *ngIf="!sel">Seleccione un rol de la lista izquierda.</p>
+      <p class="sin-datos" *ngIf="sel && menus.length === 0">No hay menús para mostrar.</p>
+
+      <div class="paginador" *ngIf="paginasMenu > 1">
+        <a (click)="irPaginaMenu(paginaMenu - 1)">&lt;&lt;</a>
+        <a *ngFor="let n of visiblesMenu" [class.activa]="n === paginaMenu" (click)="irPaginaMenu(n)">{{ n + 1 }}</a>
+        <a (click)="irPaginaMenu(paginaMenu + 1)">&gt;&gt;</a>
+      </div>
+    </div>
+
+  </div>
+
+</fieldset>

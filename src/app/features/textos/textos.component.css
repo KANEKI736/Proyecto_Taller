@@ -1,0 +1,148 @@
+
+.barra {
+  gap: 12px 16px;
+}
+
+.grupo select {
+  max-width: 150px;
+}
+
+.modal-texto {
+  width: 600px;
+}
+
+.campo {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  font-size: 13px;
+  color: #333333;
+}
+
+.campo-completo {
+  margin-bottom: 10px;
+}
+
+.grilla {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px 18px;
+  margin-bottom: 10px;
+}
+
+.campo input[type="text"],
+.campo input[type="number"],
+.campo input[type="date"],
+.campo select,
+.campo textarea {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 3px 6px;
+  border: 1px solid #b7bdc5;
+  background-color: white;
+  font-size: 13px;
+}
+
+.campo input[type="text"],
+.campo input[type="number"],
+.campo input[type="date"],
+.campo select {
+  height: 26px;
+}
+
+.campo textarea {
+  resize: vertical;
+  font-family: inherit;
+}
+
+.tipos-radios {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.radio {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.doc-digital {
+  margin-bottom: 10px;
+  padding: 8px 10px;
+  border: 1px solid #aaaaaa;
+  border-radius: 8px;
+  background-color: #f4f4f4;
+  font-size: 13px;
+}
+
+.doc-fila {
+  display: flex;
+  gap: 8px;
+  margin-top: 4px;
+}
+
+.doc-fila input[type="text"] {
+  flex: 1;
+  height: 25px;
+  padding: 2px 6px;
+  border: 1px solid #b7bdc5;
+  background-color: white;
+}
+
+.autores {
+  border: 1px solid #aaaaaa;
+  background-color: white;
+}
+
+.autores-cabecera {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 3px 6px;
+  border-bottom: 1px solid #cccccc;
+  background-color: #f4f4f4;
+  font-size: 12px;
+}
+
+.autores-cabecera .boton-mas {
+  position: absolute;
+  left: 6px;
+}
+
+.autores-lista {
+  max-height: 120px;
+  overflow-y: auto;
+}
+
+.autores-fila {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 4px 8px;
+}
+
+.autores-fila select {
+  flex: 1;
+  height: 25px;
+  border: 1px solid #cccccc;
+  background-color: white;
+  font-size: 12px;
+}
+
+.boton-quitar {
+  border: none;
+  background: transparent;
+  color: #c62828;
+  font-size: 15px;
+  cursor: pointer;
+}
+
+.boton-quitar:hover {
+  transform: scale(1.2);
+}
+
+.ver a {
+  color: #173b5e;
+}
